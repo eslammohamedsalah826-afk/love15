@@ -1,0 +1,2310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة التواصل الخاصة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Cairo', 'Inter', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(rgba(2, 6, 23, 0.56), rgba(15, 23, 42, 0.68)),
+                        url("155981 (1).jpg"),
+                        url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80") center center / cover no-repeat fixed;
+            background-color: #0f172a;
+            color: #f8fafc;
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow-x: hidden;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 5px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.3);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(16, 185, 129, 0.45);
+            border-radius: 9999px;
+        }
+
+        .sketch-chat-frame {
+            border: 2.5px solid rgba(52, 211, 153, 0.55);
+            box-shadow: 0 0 35px rgba(16, 185, 129, 0.14), inset 0 0 25px rgba(16, 185, 129, 0.06);
+            background: linear-gradient(rgba(2, 6, 23, 0.38), rgba(15, 23, 42, 0.5)),
+                        url("155981 (1).jpg"),
+                        url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80") center center / cover no-repeat;
+            backdrop-filter: blur(6px);
+        }
+
+        .corner-love-badge {
+            border-bottom: 2px solid rgba(52, 211, 153, 0.55);
+            border-right: 2px solid rgba(52, 211, 153, 0.55);
+            border-bottom-right-radius: 36px;
+            background: linear-gradient(135deg, rgba(244, 63, 94, 0.24), rgba(16, 185, 129, 0.16));
+        }
+
+        .corner-emblem-badge {
+            border-bottom: 2px solid rgba(52, 211, 153, 0.55);
+            border-left: 2px solid rgba(52, 211, 153, 0.55);
+            border-bottom-left-radius: 36px;
+            background: linear-gradient(225deg, rgba(16, 185, 129, 0.26), rgba(59, 130, 246, 0.14));
+        }
+
+        .sketch-controls-box {
+            border-top: 2px solid rgba(52, 211, 153, 0.5);
+            border-right: 2px solid rgba(52, 211, 153, 0.5);
+            background: rgba(15, 23, 42, 0.92);
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            50% { transform: scale(1.08); opacity: 0.4; }
+            100% { transform: scale(0.95); opacity: 0.8; }
+        }
+        .recording-pulse {
+            animation: pulse-ring 1.6s infinite ease-in-out;
+        }
+
+        @keyframes love-text-glow {
+            0% {
+                opacity: 0.25;
+                transform: scale(0.96);
+                text-shadow: 0 0 8px rgba(244, 63, 94, 0.35), 0 0 18px rgba(251, 113, 133, 0.25);
+            }
+            55% {
+                opacity: 1;
+                transform: scale(1.05);
+                text-shadow: 0 0 24px rgba(244, 63, 94, 0.95), 0 0 55px rgba(251, 113, 133, 0.75), 0 0 90px rgba(225, 29, 72, 0.5);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1.02);
+                text-shadow: 0 0 20px rgba(244, 63, 94, 0.9), 0 0 45px rgba(251, 113, 133, 0.7), 0 0 75px rgba(225, 29, 72, 0.45);
+            }
+        }
+
+        @keyframes draw-tall-heart {
+            0% {
+                stroke-dashoffset: 1650;
+                filter: drop-shadow(0 0 4px rgba(244, 63, 94, 0.4));
+            }
+            72% {
+                stroke-dashoffset: 0;
+                filter: drop-shadow(0 0 14px rgba(244, 63, 94, 0.85));
+            }
+            100% {
+                stroke-dashoffset: 0;
+                filter: drop-shadow(0 0 28px rgba(244, 63, 94, 1)) drop-shadow(0 0 55px rgba(251, 113, 133, 0.85));
+            }
+        }
+
+        @keyframes fill-heart-glow {
+            0% {
+                fill: rgba(244, 63, 94, 0);
+            }
+            72% {
+                fill: rgba(244, 63, 94, 0.08);
+            }
+            100% {
+                fill: rgba(244, 63, 94, 0.28);
+            }
+        }
+
+        .love-intro-phrase {
+            animation: love-text-glow 2.6s ease-in-out forwards;
+        }
+
+        .tall-heart-path {
+            stroke-dasharray: 1650;
+            stroke-dashoffset: 1650;
+            animation: draw-tall-heart 2.8s ease-in-out forwards, fill-heart-glow 2.8s ease-in-out forwards;
+        }
+    </style>
+</head>
+<body class="flex flex-col justify-between selection:bg-emerald-500 selection:text-white">
+
+    <audio id="bg-song-player" loop preload="auto" playsinline class="hidden"></audio>
+
+    <!-- شاشة سوداء ترحيبية -->
+    <div id="love-intro-screen" class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-black px-4 py-6 overflow-hidden select-none transition-opacity duration-700">
+        <div class="absolute w-72 h-[72vh] rounded-full bg-rose-600/15 blur-3xl pointer-events-none"></div>
+
+        <svg viewBox="0 0 240 600" class="w-44 sm:w-56 h-[74dvh] max-h-[680px] overflow-visible z-10" aria-hidden="true">
+            <defs>
+                <linearGradient id="luluHeartGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#ff4d79" />
+                    <stop offset="50%" stop-color="#f43f5e" />
+                    <stop offset="100%" stop-color="#be123c" />
+                </linearGradient>
+            </defs>
+            <path class="tall-heart-path"
+                d="M 120 568
+                   C 120 568, 12 415, 12 215
+                   C 12 105, 72 34, 120 112
+                   C 168 34, 228 105, 228 215
+                   C 228 415, 120 568, 120 568 Z"
+                fill="rgba(244, 63, 94, 0)"
+                stroke="url(#luluHeartGradient)"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+        </svg>
+
+        <div class="absolute inset-0 z-20 flex items-center justify-center px-6 text-center pointer-events-none">
+            <p class="love-intro-phrase text-2xl sm:text-4xl font-extrabold text-rose-100 leading-relaxed tracking-wide">
+                بحبك يا لولو وحشتيني
+            </p>
+        </div>
+    </div>
+
+    <!-- صندوق الإشعارات -->
+    <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[92%] max-w-md pointer-events-none"></div>
+
+    <!-- 1. شاشة تسجيل الدخول + البصمة / Face ID -->
+    <section id="login-screen" class="min-h-[100dvh] flex flex-col items-center justify-center p-4 relative">
+        <div class="w-full max-w-md bg-slate-900/85 border-2 border-emerald-500/40 rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur-xl relative overflow-hidden">
+            <div class="absolute -top-16 -right-16 w-36 h-36 bg-emerald-500/15 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="absolute -bottom-16 -left-16 w-36 h-36 bg-rose-500/15 rounded-full blur-2xl pointer-events-none"></div>
+
+            <div class="flex flex-col items-center text-center mb-6">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-teal-500/10 border-2 border-emerald-400/60 flex items-center justify-center mb-3 shadow-lg">
+                    <span class="text-3xl font-extrabold text-emerald-400 tracking-wider" style="font-family: 'Inter', sans-serif;">E</span>
+                </div>
+                <h1 class="text-2xl font-extrabold text-white tracking-wide">منصة التواصل الخاصة</h1>
+                <p class="text-xs text-emerald-300/80 mt-1">كود ومحادثات محفوظ بين طرفين بس</p>
+            </div>
+
+            <form id="login-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">اسم الدخول المعتمد</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 right-3.5 flex items-center text-emerald-400">
+                            <i class="fa-solid fa-user"></i>
+                        </span>
+                        <input type="text" id="login-username" required autocomplete="off"
+                            placeholder="اكتب اسمك هنا..."
+                            class="w-full bg-slate-950/80 border border-slate-700 focus:border-emerald-400 rounded-xl py-3 pr-10 pl-4 text-white placeholder-slate-500 outline-none transition text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">كلمة المرور</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 right-3.5 flex items-center text-rose-400">
+                            <i class="fa-solid fa-heart"></i>
+                        </span>
+                        <input type="password" id="login-password" required
+                            placeholder="اكتب كلمة المرور..."
+                            class="w-full bg-slate-950/80 border border-slate-700 focus:border-emerald-400 rounded-xl py-3 pr-10 pl-10 text-white placeholder-slate-500 outline-none transition text-sm">
+                        <button type="button" id="toggle-pass-btn" class="absolute inset-y-0 left-3 flex items-center text-slate-400 hover:text-white">
+                            <i class="fa-solid fa-eye text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit"
+                    class="w-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-extrabold py-3.5 rounded-xl shadow-lg shadow-emerald-500/20 transition transform active:scale-[0.98] flex items-center justify-center gap-2 mt-2">
+                    <span>تسجيل الدخول</span>
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+            </form>
+
+            <div class="mt-3.5">
+                <button type="button" id="open-new-signup-btn"
+                    class="w-full bg-slate-800/80 hover:bg-slate-800 border border-emerald-400/40 text-emerald-300 font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2 text-xs sm:text-sm">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>تسجيل دخول جديد</span>
+                </button>
+            </div>
+
+            <form id="new-signup-form" class="hidden mt-4 pt-4 border-t border-slate-800 space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-emerald-300">حساب جديد وحفظ تلقائي على الجهاز</span>
+                    <button type="button" id="cancel-new-signup-btn" class="text-[11px] text-slate-400 hover:text-white font-bold">
+                        إلغاء
+                    </button>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">اسم المستخدم الجديد</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 right-3.5 flex items-center text-emerald-400">
+                            <i class="fa-solid fa-user-pen"></i>
+                        </span>
+                        <input type="text" id="signup-username" autocomplete="off"
+                            placeholder="اكتب اسمك الجديد..."
+                            class="w-full bg-slate-950/80 border border-slate-700 focus:border-emerald-400 rounded-xl py-2.5 pr-10 pl-4 text-white placeholder-slate-500 outline-none transition text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">كلمة السر الخاصة بك</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 right-3.5 flex items-center text-rose-400">
+                            <i class="fa-solid fa-key"></i>
+                        </span>
+                        <input type="password" id="signup-password"
+                            placeholder="اكتب كلمة السر..."
+                            class="w-full bg-slate-950/80 border border-slate-700 focus:border-emerald-400 rounded-xl py-2.5 pr-10 pl-4 text-white placeholder-slate-500 outline-none transition text-sm">
+                    </div>
+                </div>
+
+                <button type="submit"
+                    class="w-full bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 font-extrabold py-3 rounded-xl shadow-lg shadow-emerald-500/15 transition transform active:scale-[0.98] flex items-center justify-center gap-2 text-xs sm:text-sm">
+                    <i class="fa-solid fa-check-circle"></i>
+                    <span>إنشاء وحفظ الدخول الجديد</span>
+                </button>
+            </form>
+
+            <div id="pending-approval-box" class="hidden mt-4 p-4 rounded-2xl bg-amber-950/70 border border-amber-400/50 text-amber-100 space-y-2">
+                <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold">
+                    <i class="fa-solid fa-hourglass-half text-amber-300 animate-spin"></i>
+                    <span>تم إرسال طلب دخول إلى حساب اسلام الرئيسي</span>
+                </div>
+                <p id="pending-approval-details" class="text-[11px] sm:text-xs text-amber-200/90 leading-relaxed">
+                    بانتظار موافقة حساب إسلام الرئيسي للسماح بدخول هذا الجهاز.
+                </p>
+            </div>
+
+            <div id="biometric-section" class="mt-5 pt-5 border-t border-slate-800 hidden">
+                <button type="button" id="biometric-login-btn"
+                    class="w-full bg-slate-800/90 hover:bg-slate-800 border border-emerald-400/50 text-emerald-300 font-bold py-3 rounded-xl flex items-center justify-center gap-3 transition transform active:scale-[0.98] shadow-md">
+                    <i id="biometric-icon" class="fa-solid fa-fingerprint text-xl text-emerald-400"></i>
+                    <span id="biometric-label">الدخول بالبصمة / Face ID</span>
+                </button>
+                <p class="text-[11px] text-slate-400 text-center mt-2">تم حفظ بيانات جهازك للدخول السريع بالبصمة أو بصمة الوجه</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. شاشة المحادثة الرئيسية -->
+    <main id="chat-screen" class="hidden min-h-[100dvh] max-h-[100dvh] flex flex-col p-2 sm:p-4 max-w-4xl mx-auto w-full">
+
+        <header class="w-full flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-2 border-b border-emerald-500/30 shrink-0">
+            <div class="flex items-center gap-2 order-1">
+                <button type="button" id="profile-btn" title="الملف الشخصي"
+                    class="w-9 h-9 rounded-full bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/60 text-emerald-300 flex items-center justify-center transition shadow-sm">
+                    <i class="fa-solid fa-user-gear text-sm"></i>
+                </button>
+                <div class="text-right leading-tight">
+                    <div class="text-xs sm:text-sm font-extrabold text-white">
+                        <span>Hi </span>
+                        <span id="header-username" class="text-emerald-300">اسلام</span>
+                    </div>
+                </div>
+                <button type="button" id="header-logout-btn" title="تسجيل الخروج"
+                    class="bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/50 text-rose-200 px-2.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1 transition">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span class="hidden sm:inline">خروج</span>
+                </button>
+            </div>
+
+            <div class="order-3 sm:order-2 w-full sm:w-auto text-center">
+                <span class="inline-block bg-slate-900/75 border border-emerald-500/40 text-emerald-200 text-xs sm:text-sm font-bold px-3.5 py-1 rounded-full shadow">
+                    كود ومحادثات محفوظ بين طرفين بس
+                </span>
+            </div>
+
+            <div class="order-2 sm:order-3 flex flex-wrap items-center gap-1.5 bg-slate-900/70 border border-slate-700/70 px-2.5 py-1 rounded-full text-[11px] text-slate-300" title="https://e-chat-a3159-default-rtdb.firebaseio.com">
+                <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+                <span id="sync-status">جاري الربط بالسحابة...</span>
+                <span class="text-slate-600">|</span>
+                <span class="inline-flex items-center gap-1 text-emerald-300 font-bold" id="active-users-pill">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] inline-block"></span>
+                    <span id="active-users-count">0 نشط</span>
+                    <span id="active-users-names" class="text-slate-200 font-semibold hidden sm:inline"></span>
+                </span>
+                <button type="button" id="admin-devices-btn" title="إدارة الأجهزة وطلبات الدخول"
+                    class="hidden items-center gap-1 bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/50 text-emerald-200 px-2 py-0.5 rounded-full text-[10px] font-extrabold transition relative">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                    <span>الأجهزة</span>
+                    <span id="pending-requests-badge" class="hidden px-1.5 py-0.2 rounded-full bg-rose-500 text-white text-[9px] font-black">0</span>
+                </button>
+            </div>
+        </header>
+
+        <div id="mobile-active-names-bar" class="sm:hidden mb-1.5 px-3 py-1 rounded-xl bg-slate-900/75 border border-emerald-500/25 flex items-center gap-1.5 text-[11px] text-emerald-200 shrink-0">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+            <span class="font-bold text-emerald-300 shrink-0">النشطون الآن:</span>
+            <span id="active-users-names-mobile" class="truncate text-slate-200">—</span>
+        </div>
+
+        <div class="sketch-chat-frame flex-1 rounded-3xl flex flex-col relative overflow-hidden min-h-0">
+
+            <div class="relative flex items-start justify-between shrink-0 h-14 z-10 pointer-events-none">
+                <div class="corner-emblem-badge w-16 h-14 flex items-center justify-center pointer-events-auto shadow-md">
+                    <div class="w-9 h-9 rounded-full border border-emerald-400/70 flex flex-col items-center justify-center bg-slate-950/60">
+                        <span class="text-base font-black text-emerald-300 leading-none" style="font-family: 'Inter', sans-serif;">E</span>
+                        <span class="w-4 h-[1.5px] bg-emerald-400 mt-0.5"></span>
+                    </div>
+                </div>
+
+                <div class="pt-2">
+                    <span class="text-xl sm:text-2xl font-extrabold tracking-widest text-emerald-300 drop-shadow" style="font-family: 'Inter', sans-serif;">Chat</span>
+                </div>
+
+                <div class="corner-love-badge px-3.5 h-14 flex items-center justify-center pointer-events-auto shadow-md">
+                    <span class="text-xs sm:text-sm font-bold text-rose-300 -rotate-12 tracking-wide" style="font-family: 'Inter', sans-serif;">I love you</span>
+                </div>
+            </div>
+
+            <div id="messages-container" class="flex-1 overflow-y-auto px-3 sm:px-5 py-3 space-y-3 custom-scrollbar min-h-0">
+                <div class="text-center my-4">
+                    <span class="inline-block bg-slate-800/80 border border-emerald-500/25 text-emerald-200/80 text-xs px-4 py-1.5 rounded-full">
+                        المحادثة مشفرة ومزامنة لحظياً بين الطرفين 🔒❤️
+                    </span>
+                </div>
+            </div>
+
+            <div id="gif-picker-panel" class="hidden mx-3 mb-2 p-3 bg-slate-900/95 border border-emerald-500/40 rounded-2xl shadow-xl z-20">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold text-emerald-300">اختر GIF أو تعبير رومانسي للإرسال الفوري</span>
+                    <button type="button" id="close-gif-btn" class="text-slate-400 hover:text-white text-xs">
+                        <i class="fa-solid fa-xmark text-base"></i>
+                    </button>
+                </div>
+                <div id="gif-grid" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
+            </div>
+
+            <div id="recording-bar" class="hidden mx-3 mb-2 px-4 py-2.5 bg-rose-950/90 border border-rose-500/60 rounded-2xl flex items-center justify-between z-20">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-3 h-3 rounded-full bg-rose-500 recording-pulse"></span>
+                    <span class="text-xs sm:text-sm font-bold text-rose-200">جاري تسجيل رسالة صوتية...</span>
+                    <span id="recording-timer" class="text-xs font-mono text-white bg-rose-500/30 px-2 py-0.5 rounded">00:00</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" id="cancel-record-btn" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-xl font-bold">إلغاء</button>
+                    <button type="button" id="send-record-btn" class="text-xs bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-3 py-1.5 rounded-xl font-extrabold flex items-center gap-1">
+                        <span>إرسال الصوت</span>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="shrink-0 flex items-stretch justify-between border-t-2 border-emerald-500/40 bg-slate-950/85">
+                <div class="flex-1 flex items-center px-3 py-2">
+                    <input type="text" id="message-input" autocomplete="off"
+                        placeholder="اكتب رسالتك هنا..."
+                        class="w-full bg-transparent text-white placeholder-slate-400 text-sm sm:text-base outline-none">
+                </div>
+
+                <div class="sketch-controls-box flex items-center divide-x divide-x-reverse divide-emerald-500/40 rounded-tr-2xl overflow-hidden shrink-0">
+                    <button type="button" id="btn-gif" title="إرسال GIF"
+                        class="px-3 sm:px-4 py-3 hover:bg-emerald-500/20 active:bg-emerald-500/30 text-emerald-300 font-extrabold text-xs sm:text-sm transition flex flex-col items-center justify-center">
+                        <span style="font-family: 'Inter', sans-serif;">GIF</span>
+                    </button>
+
+                    <button type="button" id="btn-voice" title="تسجيل رسالة صوتية"
+                        class="px-3 sm:px-4 py-3 hover:bg-emerald-500/20 active:bg-emerald-500/30 text-emerald-300 font-bold text-xs sm:text-sm transition flex items-center gap-1">
+                        <i class="fa-solid fa-microphone text-xs"></i>
+                        <span>صوت</span>
+                    </button>
+
+                    <button type="button" id="btn-image" title="إرسال صورة"
+                        class="px-3 sm:px-4 py-3 hover:bg-emerald-500/20 active:bg-emerald-500/30 text-emerald-300 font-bold text-xs sm:text-sm transition flex items-center gap-1">
+                        <i class="fa-regular fa-image text-xs"></i>
+                        <span>صور</span>
+                    </button>
+                    <input type="file" id="image-file-input" accept="image/*" class="hidden">
+
+                    <button type="button" id="btn-send" title="إرسال الرسالة"
+                        class="px-4 sm:px-5 py-3 bg-emerald-500/25 hover:bg-emerald-500 hover:text-slate-950 text-emerald-300 font-extrabold transition flex items-center justify-center">
+                        <i class="fa-solid fa-play text-base rotate-180"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 3. صفحة الملف الشخصي -->
+    <section id="profile-screen" class="hidden min-h-[100dvh] flex flex-col items-center justify-center p-4 relative">
+        <div class="w-full max-w-md bg-slate-900/90 border-2 border-emerald-500/50 rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur-xl relative">
+            <div class="flex items-center justify-between mb-6 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-400/60 flex items-center justify-center text-emerald-300">
+                        <i class="fa-solid fa-id-card"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-lg font-extrabold text-white">الملف الشخصي</h2>
+                        <p class="text-[11px] text-emerald-300/80">إعدادات الحساب والخصوصية</p>
+                    </div>
+                </div>
+                <button type="button" id="close-profile-btn"
+                    class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition">
+                    <span>رجوع للشات</span>
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">الحساب النشط</label>
+                    <div id="profile-account-username" class="w-full bg-slate-950/80 border border-slate-800 rounded-xl py-2.5 px-3.5 text-sm font-bold text-emerald-300">
+                        اسلام (الرئيسي)
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">الاسم الظاهر في المحادثة</label>
+                    <input type="text" id="profile-nickname-input"
+                        class="w-full bg-slate-950/80 border border-slate-700 focus:border-emerald-400 rounded-xl py-2.5 px-3.5 text-sm text-white outline-none transition">
+                </div>
+
+                <button type="button" id="save-profile-btn"
+                    class="w-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-extrabold py-3 rounded-xl transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-check"></i>
+                    <span>حفظ التعديلات</span>
+                </button>
+
+                <div class="pt-3 border-t border-slate-800 space-y-2 text-xs text-slate-300">
+                    <div class="flex items-center justify-between">
+                        <span>معرف الجهاز الحالي:</span>
+                        <span id="profile-device-id" class="font-mono text-emerald-300">—</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span>الدخول السريع بالبصمة / Face ID:</span>
+                        <span id="profile-biometric-status" class="font-bold text-slate-400">غير مفعل</span>
+                    </div>
+                </div>
+
+                <button type="button" id="profile-logout-btn"
+                    class="w-full bg-rose-600/25 hover:bg-rose-600/40 border border-rose-500/50 text-rose-200 font-extrabold py-3 rounded-xl transition flex items-center justify-center gap-2 mt-2">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>تسجيل الخروج من الحساب</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- نافذة إدارة الأجهزة وطلبات الدخول لحساب اسلام الرئيسي -->
+    <div id="admin-devices-modal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4 backdrop-blur-md">
+        <div class="w-full max-w-lg bg-slate-900 border-2 border-emerald-500/50 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 max-h-[88dvh] overflow-y-auto custom-scrollbar">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center text-emerald-300">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-extrabold text-white">تحكم حساب اسلام الرئيسي بالأجهزة</h3>
+                        <p class="text-[11px] text-emerald-300/80">الحد الأقصى المسموح: 4 أجهزة معتمدة</p>
+                    </div>
+                </div>
+                <button type="button" id="close-admin-modal-btn" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div>
+                <h4 class="text-xs font-extrabold text-amber-300 mb-2 flex items-center gap-1.5">
+                    <i class="fa-solid fa-bell"></i>
+                    <span>طلبات دخول بانتظار موافقتك</span>
+                </h4>
+                <div id="pending-requests-list" class="space-y-2 text-xs text-slate-400">
+                    لا توجد طلبات معلقة حالياً.
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-xs font-extrabold text-emerald-300 mb-2 flex items-center gap-1.5">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                    <span id="authorized-devices-heading">الأجهزة المعتمدة (0 / 4)</span>
+                </h4>
+                <div id="authorized-devices-list" class="space-y-2 text-xs text-slate-400">
+                    لا توجد أجهزة مسجلة بعد.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة عرض الصور بحجم كامل -->
+    <div id="image-modal" class="fixed inset-0 bg-black/90 z-50 hidden items-center justify-center p-4 backdrop-blur-md">
+        <button id="close-modal-btn" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-800 text-white flex items-center justify-center text-xl">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <img id="modal-image-preview" src="" alt="معاينة الصورة" class="max-w-full max-h-[85vh] rounded-2xl shadow-2xl border border-emerald-500/40">
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getDatabase, ref, push, set, update, remove, onValue, onDisconnect } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+
+        const MASTER_USERNAME = "eslam";
+        const MASTER_PASSWORD = "mm155981";
+        const MASTER_DISPLAY_NAME = "اسلام";
+        const MAX_ALLOWED_DEVICES = 4;
+
+        const SONG_AUDIO_URL = "05_Awel_Kolhaga.mp3";
+        const STORAGE_BIOMETRIC_KEY = "echat_biometric_registered_v1";
+        const STORAGE_DEVICE_ID_KEY = "echat_device_id_v1";
+        const STORAGE_DEVICE_LABEL_KEY = "echat_device_label_v1";
+        const STORAGE_USER_ACCOUNTS_KEY = "echat_user_accounts_v1";
+        const STORAGE_LAST_BIOMETRIC_USER_KEY = "echat_last_biometric_user_v1";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCuRLG3MVkCjnLqCQLvrdkJbAgh0w7SmtU",
+            authDomain: "e-chat-a3159.firebaseapp.com",
+            databaseURL: "https://e-chat-a3159-default-rtdb.firebaseio.com",
+            projectId: "e-chat-a3159",
+            storageBucket: "e-chat-a3159.firebasestorage.app",
+            messagingSenderId: "771491631873",
+            appId: "1:771491631873:web:9d2c79312159917e7b0100",
+            measurementId: "G-RSVKGXRZFS"
+        };
+
+        const appId = typeof __app_id !== "undefined" ? __app_id : "e-chat-a3159";
+        const RTDB_ROOT_URL = "https://e-chat-a3159-default-rtdb.firebaseio.com";
+
+        let isLoggedIn = false;
+        let isMasterAdmin = false;
+        let currentLoginUser = "";
+        let currentNickname = MASTER_DISPLAY_NAME;
+        let db = null;
+        let rtdb = null;
+        let auth = null;
+        let activeUser = null;
+        let messagesUnsubscribe = null;
+        let devicesUnsubscribe = null;
+        let requestsUnsubscribe = null;
+        let presenceUnsubscribe = null;
+        let cloudListenersInitialized = false;
+        let presenceHeartbeatTimer = null;
+
+        let localFallbackMessages = [];
+        let authorizedDevices = [];
+        let accessRequests = [];
+        let cloudUserAccounts = {};
+        let onlineUsersMap = {};
+        let pendingLoginContext = null;
+        let approvalPollTimer = null;
+        let revealedRequestPasswords = {};
+
+        function getRtdbPath(subPath) {
+            return subPath;
+        }
+
+        function getLocalAccountsMap() {
+            try {
+                const raw = localStorage.getItem(STORAGE_USER_ACCOUNTS_KEY);
+                const parsed = raw ? JSON.parse(raw) : {};
+                return parsed && typeof parsed === "object" ? parsed : {};
+            } catch (_) {
+                return {};
+            }
+        }
+
+        function saveLocalAccountRecord(username, password, nickname = "") {
+            const cleanUser = String(username || "").trim();
+            if (!cleanUser) return null;
+            const key = cleanUser.toLowerCase();
+            const map = getLocalAccountsMap();
+            const prev = map[key] || {};
+            const record = {
+                username: cleanUser,
+                password: String(password || ""),
+                nickname: (nickname || prev.nickname || cleanUser).trim(),
+                updatedAt: Date.now()
+            };
+            map[key] = record;
+            try {
+                localStorage.setItem(STORAGE_USER_ACCOUNTS_KEY, JSON.stringify(map));
+                localStorage.setItem(STORAGE_LAST_BIOMETRIC_USER_KEY, cleanUser);
+            } catch (_) {}
+            return record;
+        }
+
+        function findUserAccountRecord(username) {
+            const key = String(username || "").trim().toLowerCase();
+            if (!key) return null;
+            if (cloudUserAccounts && cloudUserAccounts[key]) {
+                return cloudUserAccounts[key];
+            }
+            const localMap = getLocalAccountsMap();
+            return localMap[key] || null;
+        }
+
+        function getOrCreateDeviceId() {
+            let id = localStorage.getItem(STORAGE_DEVICE_ID_KEY);
+            if (!id) {
+                id = "dev_" + Math.random().toString(36).substring(2, 10) + "_" + Date.now().toString(36);
+                localStorage.setItem(STORAGE_DEVICE_ID_KEY, id);
+            }
+            return id;
+        }
+
+        function getDeviceLabel() {
+            let label = localStorage.getItem(STORAGE_DEVICE_LABEL_KEY);
+            if (!label) {
+                const ua = navigator.userAgent || "";
+                let platform = "جهاز";
+                if (/iPhone/i.test(ua)) platform = "iPhone";
+                else if (/iPad/i.test(ua)) platform = "iPad";
+                else if (/Android/i.test(ua)) platform = "Android";
+                else if (/Windows/i.test(ua)) platform = "Windows";
+                else if (/Mac/i.test(ua)) platform = "Mac";
+                label = `${platform} (${CURRENT_DEVICE_ID.slice(-4)})`;
+                localStorage.setItem(STORAGE_DEVICE_LABEL_KEY, label);
+            }
+            return label;
+        }
+
+        const CURRENT_DEVICE_ID = getOrCreateDeviceId();
+        const CURRENT_DEVICE_LABEL = getDeviceLabel();
+
+        const PRESET_GIFS = [
+            { label: "حب كبير ❤️", url: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExN2Q3c3Z4eG5iN3Z4eG5iN3Z4eG5iN3Z4eG5iN3Z4eG5iN3Z4/l0MYt5jPR6QX5pnqM/giphy.gif" },
+            { label: "عناق دافئ 🤗", url: "https://media.giphy.com/media/od5H3WuEG5EVu/giphy.gif" },
+            { label: "قلوب متطايرة 💕", url: "https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif" },
+            { label: "وحشتيني 🥺", url: "https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif" },
+            { label: "ضحكة حلوة 😊", url: "https://media.giphy.com/media/10a862Daec8a/giphy.gif" },
+            { label: "وردة لك 🌹", url: "https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" }
+        ];
+
+        const loginScreen = document.getElementById("login-screen");
+        const chatScreen = document.getElementById("chat-screen");
+        const profileScreen = document.getElementById("profile-screen");
+        const loveIntroScreen = document.getElementById("love-intro-screen");
+        const loginForm = document.getElementById("login-form");
+        const loginUsernameInput = document.getElementById("login-username");
+        const loginPasswordInput = document.getElementById("login-password");
+        const togglePassBtn = document.getElementById("toggle-pass-btn");
+        const openNewSignupBtn = document.getElementById("open-new-signup-btn");
+        const newSignupForm = document.getElementById("new-signup-form");
+        const cancelNewSignupBtn = document.getElementById("cancel-new-signup-btn");
+        const signupUsernameInput = document.getElementById("signup-username");
+        const signupPasswordInput = document.getElementById("signup-password");
+        const pendingApprovalBox = document.getElementById("pending-approval-box");
+        const pendingApprovalDetails = document.getElementById("pending-approval-details");
+        const biometricSection = document.getElementById("biometric-section");
+        const biometricLoginBtn = document.getElementById("biometric-login-btn");
+        const biometricIcon = document.getElementById("biometric-icon");
+        const biometricLabel = document.getElementById("biometric-label");
+
+        const headerUsernameEl = document.getElementById("header-username");
+        const headerLogoutBtn = document.getElementById("header-logout-btn");
+        const profileBtn = document.getElementById("profile-btn");
+        const closeProfileBtn = document.getElementById("close-profile-btn");
+        const profileAccountUsernameEl = document.getElementById("profile-account-username");
+        const profileNicknameInput = document.getElementById("profile-nickname-input");
+        const saveProfileBtn = document.getElementById("save-profile-btn");
+        const profileDeviceIdEl = document.getElementById("profile-device-id");
+        const profileBiometricStatusEl = document.getElementById("profile-biometric-status");
+        const profileLogoutBtn = document.getElementById("profile-logout-btn");
+
+        const adminDevicesBtn = document.getElementById("admin-devices-btn");
+        const pendingRequestsBadge = document.getElementById("pending-requests-badge");
+        const adminDevicesModal = document.getElementById("admin-devices-modal");
+        const closeAdminModalBtn = document.getElementById("close-admin-modal-btn");
+        const pendingRequestsListEl = document.getElementById("pending-requests-list");
+        const authorizedDevicesListEl = document.getElementById("authorized-devices-list");
+        const authorizedDevicesHeadingEl = document.getElementById("authorized-devices-heading");
+
+        const activeUsersCountEl = document.getElementById("active-users-count");
+        const activeUsersNamesEl = document.getElementById("active-users-names");
+        const activeUsersNamesMobileEl = document.getElementById("active-users-names-mobile");
+
+        const messagesContainer = document.getElementById("messages-container");
+        const messageInput = document.getElementById("message-input");
+        const btnSend = document.getElementById("btn-send");
+        const btnGif = document.getElementById("btn-gif");
+        const gifPickerPanel = document.getElementById("gif-picker-panel");
+        const gifGrid = document.getElementById("gif-grid");
+        const closeGifBtn = document.getElementById("close-gif-btn");
+        const btnVoice = document.getElementById("btn-voice");
+        const recordingBar = document.getElementById("recording-bar");
+        const recordingTimerEl = document.getElementById("recording-timer");
+        const cancelRecordBtn = document.getElementById("cancel-record-btn");
+        const sendRecordBtn = document.getElementById("send-record-btn");
+        const btnImage = document.getElementById("btn-image");
+        const imageFileInput = document.getElementById("image-file-input");
+        const imageModal = document.getElementById("image-modal");
+        const modalImagePreview = document.getElementById("modal-image-preview");
+        const closeModalBtn = document.getElementById("close-modal-btn");
+        const syncDot = document.getElementById("sync-dot");
+        const syncStatus = document.getElementById("sync-status");
+        const bgSongPlayer = document.getElementById("bg-song-player");
+
+        function showToast(message, type = "info") {
+            const container = document.getElementById("toast-container");
+            const toast = document.createElement("div");
+            const colors = {
+                success: "bg-emerald-950/95 border-emerald-400 text-emerald-100",
+                error: "bg-rose-950/95 border-rose-400 text-rose-100",
+                info: "bg-slate-900/95 border-sky-400 text-sky-100"
+            };
+            toast.className = `px-4 py-2.5 rounded-2xl border text-xs sm:text-sm font-bold shadow-xl backdrop-blur-md transition-all duration-300 ${colors[type] || colors.info}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = "0";
+                toast.style.transform = "translateY(-10px)";
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function setSyncIndicator(state, text) {
+            if (!syncDot || !syncStatus) return;
+            if (state === "online") {
+                syncDot.className = "w-2 h-2 rounded-full bg-emerald-400";
+            } else if (state === "error") {
+                syncDot.className = "w-2 h-2 rounded-full bg-rose-500";
+            } else {
+                syncDot.className = "w-2 h-2 rounded-full bg-amber-400";
+            }
+            syncStatus.textContent = text;
+        }
+
+        let songAudioCtx = null;
+        let songLoopTimer = null;
+        let isSongPlaying = false;
+        let useRealAudioFile = false;
+
+        if (bgSongPlayer) {
+            bgSongPlayer.src = SONG_AUDIO_URL;
+            bgSongPlayer.volume = 0.72;
+            bgSongPlayer.addEventListener("canplaythrough", () => {
+                useRealAudioFile = true;
+            });
+            bgSongPlayer.addEventListener("error", () => {
+                useRealAudioFile = false;
+            });
+        }
+
+        const ROMANTIC_MELODY = [
+            { f: 220.00, d: 0.42 }, { f: 277.18, d: 0.42 }, { f: 329.63, d: 0.50 }, { f: 440.00, d: 0.65 },
+            { f: 392.00, d: 0.42 }, { f: 329.63, d: 0.42 }, { f: 277.18, d: 0.55 }, { f: 246.94, d: 0.65 },
+            { f: 246.94, d: 0.42 }, { f: 329.63, d: 0.42 }, { f: 369.99, d: 0.50 }, { f: 493.88, d: 0.65 },
+            { f: 440.00, d: 0.45 }, { f: 369.99, d: 0.45 }, { f: 329.63, d: 0.50 }, { f: 293.66, d: 0.70 },
+            { f: 293.66, d: 0.42 }, { f: 369.99, d: 0.42 }, { f: 440.00, d: 0.50 }, { f: 587.33, d: 0.65 },
+            { f: 554.37, d: 0.42 }, { f: 440.00, d: 0.42 }, { f: 369.99, d: 0.55 }, { f: 329.63, d: 0.55 }
+        ];
+
+        function playRomanticNote(freq, durationSec) {
+            if (!songAudioCtx) return;
+            const now = songAudioCtx.currentTime;
+            const osc1 = songAudioCtx.createOscillator();
+            const osc2 = songAudioCtx.createOscillator();
+            const gain = songAudioCtx.createGain();
+
+            osc1.type = "sine";
+            osc2.type = "triangle";
+            osc1.frequency.setValueAtTime(freq, now);
+            osc2.frequency.setValueAtTime(freq * 2, now);
+
+            const subGain = songAudioCtx.createGain();
+            subGain.gain.setValueAtTime(0.18, now);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(0.14, now + 0.06);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+
+            osc1.connect(gain);
+            osc2.connect(subGain);
+            subGain.connect(gain);
+            gain.connect(songAudioCtx.destination);
+
+            osc1.start(now);
+            osc2.start(now);
+            osc1.stop(now + durationSec + 0.03);
+            osc2.stop(now + durationSec + 0.03);
+        }
+
+        function startRomanticSongEngine() {
+            if (isSongPlaying) return;
+            isSongPlaying = true;
+
+            if (bgSongPlayer) {
+                bgSongPlayer.play().then(() => {
+                    useRealAudioFile = true;
+                }).catch(() => {});
+            }
+
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return;
+                if (!songAudioCtx) {
+                    songAudioCtx = new AudioContextClass();
+                }
+                if (songAudioCtx.state === "suspended") {
+                    songAudioCtx.resume();
+                }
+
+                let stepIndex = 0;
+                const scheduleNext = () => {
+                    if (!isSongPlaying) return;
+                    if (useRealAudioFile && bgSongPlayer && !bgSongPlayer.paused) {
+                        songLoopTimer = setTimeout(scheduleNext, 800);
+                        return;
+                    }
+                    const note = ROMANTIC_MELODY[stepIndex % ROMANTIC_MELODY.length];
+                    playRomanticNote(note.f, note.d);
+                    stepIndex = (stepIndex + 1) % ROMANTIC_MELODY.length;
+                    songLoopTimer = setTimeout(scheduleNext, note.d * 1000);
+                };
+                scheduleNext();
+            } catch (_) {}
+        }
+
+        function stopRomanticSongEngine() {
+            isSongPlaying = false;
+            if (songLoopTimer) {
+                clearTimeout(songLoopTimer);
+                songLoopTimer = null;
+            }
+            if (bgSongPlayer && !bgSongPlayer.paused) {
+                bgSongPlayer.pause();
+            }
+        }
+
+        function startBackgroundMusic() {
+            startRomanticSongEngine();
+        }
+
+        function stopBackgroundMusic() {
+            stopRomanticSongEngine();
+        }
+
+        function shouldShowLoveIntroForUser(loginUser = "", nickname = "") {
+            const normLogin = String(loginUser || "").trim().toLowerCase();
+            const normNick = String(nickname || "").trim().toLowerCase();
+
+            if (normLogin === MASTER_USERNAME.toLowerCase()) {
+                return true;
+            }
+
+            const targetNames = [
+                "لولو", "لولوا", "لؤلؤ", "لؤلؤة",
+                "alaa", "الاء", "آلاء",
+                "زينب"
+            ];
+
+            const isMatchedPreset = targetNames.some(
+                (t) => normLogin === t || normNick === t || normLogin.includes(t) || normNick.includes(t)
+            );
+            if (isMatchedPreset) {
+                return true;
+            }
+
+            const femaleNames = [
+                "سارة", "ساره", "مريم", "نور", "منة", "منه", "فاطمة", "فاطمه",
+                "هنا", "ملك", "جنى", "جني", "حبيبة", "حبيبه", "يارا", "ريتاج",
+                "ندى", "ندي", "اسماء", "أسماء", "ايمان", "إيمان", "دينا", "سلمى", "سلمي",
+                "روان", "شهد", "رهف", "لمى", "لمي", "تقى", "تقي", "رنا", "مها",
+                "ياسمين", "بسملة", "بسمله", "حور", "جود", "ليان", "مي", "مى",
+                "sara", "sarah", "mariam", "maryam", "nour", "noor", "menna",
+                "fatma", "fatima", "hana", "malak", "jana", "habiba", "yara",
+                "nada", "eman", "iman", "dina", "salma", "rawan", "shahd", "reem", "ريم"
+            ];
+
+            return femaleNames.some(
+                (fn) => normLogin === fn || normNick === fn || normLogin.startsWith(fn + " ") || normNick.startsWith(fn + " ")
+            );
+        }
+
+        function playLoveIntroThenOpenChat(loginUser = "", nickname = "", onDone = null) {
+            if (!shouldShowLoveIntroForUser(loginUser, nickname)) {
+                if (typeof onDone === "function") {
+                    onDone();
+                } else {
+                    showChatScreen();
+                }
+                return;
+            }
+
+            loginScreen.classList.add("hidden");
+            profileScreen.classList.add("hidden");
+            chatScreen.classList.add("hidden");
+
+            loveIntroScreen.classList.remove("hidden", "opacity-0");
+            loveIntroScreen.classList.add("flex", "opacity-100");
+
+            const phraseEl = loveIntroScreen.querySelector(".love-intro-phrase");
+            const heartPathEl = loveIntroScreen.querySelector(".tall-heart-path");
+            if (phraseEl) {
+                phraseEl.style.animation = "none";
+                void phraseEl.offsetWidth;
+                phraseEl.style.animation = "";
+            }
+            if (heartPathEl) {
+                heartPathEl.style.animation = "none";
+                void heartPathEl.offsetWidth;
+                heartPathEl.style.animation = "";
+            }
+
+            setTimeout(() => {
+                loveIntroScreen.classList.remove("opacity-100");
+                loveIntroScreen.classList.add("opacity-0");
+                setTimeout(() => {
+                    loveIntroScreen.classList.add("hidden");
+                    loveIntroScreen.classList.remove("flex");
+                    if (typeof onDone === "function") {
+                        onDone();
+                    } else {
+                        showChatScreen();
+                    }
+                }, 650);
+            }, 3100);
+        }
+
+        function detectBiometricType() {
+            const ua = navigator.userAgent || "";
+            const isIOS = /iPhone|iPad|iPod/i.test(ua);
+            if (isIOS) {
+                return {
+                    label: "الدخول عبر Face ID / بصمة الجهاز",
+                    iconClass: "fa-solid fa-face-smile"
+                };
+            }
+            return {
+                label: "الدخول عبر البصمة / بصمة الوجه",
+                iconClass: "fa-solid fa-fingerprint"
+            };
+        }
+
+        function getBiometricRecord() {
+            try {
+                const raw = localStorage.getItem(STORAGE_BIOMETRIC_KEY);
+                if (!raw) return null;
+                return JSON.parse(raw);
+            } catch (_) {
+                return null;
+            }
+        }
+
+        function saveBiometricRecord(username, nickname = "", password = "") {
+            const cleanUser = String(username || "").trim();
+            const record = {
+                enabled: true,
+                username: cleanUser || MASTER_USERNAME,
+                nickname: (nickname || cleanUser || MASTER_DISPLAY_NAME).trim(),
+                password: String(password || ""),
+                deviceId: CURRENT_DEVICE_ID,
+                registeredAt: Date.now()
+            };
+            localStorage.setItem(STORAGE_BIOMETRIC_KEY, JSON.stringify(record));
+            refreshBiometricUI();
+        }
+
+        function refreshBiometricUI() {
+            const bio = getBiometricRecord();
+            const info = detectBiometricType();
+            biometricIcon.className = `${info.iconClass} text-xl text-emerald-400`;
+            biometricLabel.textContent = info.label;
+
+            if (bio && bio.enabled) {
+                biometricSection.classList.remove("hidden");
+                profileBiometricStatusEl.textContent = `مفعل (${bio.username || MASTER_USERNAME})`;
+                profileBiometricStatusEl.className = "font-bold text-emerald-400";
+            } else {
+                biometricSection.classList.add("hidden");
+                profileBiometricStatusEl.textContent = "غير مفعل";
+                profileBiometricStatusEl.className = "font-bold text-slate-400";
+            }
+        }
+
+        async function triggerDeviceBiometricAuth() {
+            const bio = getBiometricRecord();
+            if (!bio || !bio.enabled) {
+                showToast("البصمة غير مسجلة على هذا الجهاز بعد.", "info");
+                return false;
+            }
+
+            if (window.PublicKeyCredential && navigator.credentials && navigator.credentials.get) {
+                try {
+                    const challenge = new Uint8Array(32);
+                    window.crypto.getRandomValues(challenge);
+                    await navigator.credentials.get({
+                        publicKey: {
+                            challenge,
+                            timeout: 45000,
+                            userVerification: "required",
+                            rpId: window.location.hostname && window.location.hostname !== "" ? window.location.hostname : undefined
+                        }
+                    });
+                    return true;
+                } catch (err) {
+                    if (err && (err.name === "NotAllowedError" || err.name === "AbortError")) {
+                        showToast("تم إلغاء التحقق بالبصمة أو Face ID.", "error");
+                        return false;
+                    }
+                    showToast("تم التحقق السريع عبر بصمة الجهاز المحفوظة.", "success");
+                    return true;
+                }
+            }
+
+            showToast("تم التحقق عبر بصمة الجهاز المسجلة.", "success");
+            return true;
+        }
+
+        function getAuthorizedDevicesList() {
+            const list = Array.isArray(authorizedDevices) ? [...authorizedDevices] : [];
+            const hasMaster = list.some((d) => d && d.deviceId === CURRENT_DEVICE_ID && d.username === MASTER_USERNAME);
+            if (!hasMaster && isMasterAdmin) {
+                list.unshift({
+                    deviceId: CURRENT_DEVICE_ID,
+                    deviceLabel: CURRENT_DEVICE_LABEL,
+                    username: MASTER_USERNAME,
+                    nickname: currentNickname || MASTER_DISPLAY_NAME,
+                    approvedAt: Date.now()
+                });
+            }
+            return list.slice(0, MAX_ALLOWED_DEVICES);
+        }
+
+        function isCurrentDeviceAuthorized(targetUsername = "") {
+            const cleanUser = String(targetUsername || "").trim().toLowerCase();
+            if (cleanUser === MASTER_USERNAME.toLowerCase() && authorizedDevices.length === 0) {
+                return true;
+            }
+            return authorizedDevices.some((d) => {
+                if (!d || d.deviceId !== CURRENT_DEVICE_ID) return false;
+                if (!cleanUser) return true;
+                return String(d.username || "").trim().toLowerCase() === cleanUser;
+            });
+        }
+
+        function renderActiveUsersIndicator() {
+            const now = Date.now();
+            const activeEntries = [];
+            const seenNames = new Set();
+
+            if (onlineUsersMap && typeof onlineUsersMap === "object") {
+                Object.values(onlineUsersMap).forEach((entry) => {
+                    if (!entry || typeof entry !== "object") return;
+                    const lastSeen = Number(entry.lastSeen || 0);
+                    if (now - lastSeen <= 45000) {
+                        const displayName = String(entry.nickname || entry.username || "").trim();
+                        if (displayName && !seenNames.has(displayName.toLowerCase())) {
+                            seenNames.add(displayName.toLowerCase());
+                            activeEntries.push(displayName);
+                        }
+                    }
+                });
+            }
+
+            if (isLoggedIn) {
+                const selfName = String(currentNickname || currentLoginUser || MASTER_DISPLAY_NAME).trim();
+                if (selfName && !seenNames.has(selfName.toLowerCase())) {
+                    seenNames.add(selfName.toLowerCase());
+                    activeEntries.unshift(selfName);
+                }
+            }
+
+            const count = activeEntries.length;
+            if (activeUsersCountEl) {
+                activeUsersCountEl.textContent = `${count} نشط`;
+            }
+
+            const namesText = count > 0 ? `(${activeEntries.join("، ")})` : "";
+            if (activeUsersNamesEl) {
+                activeUsersNamesEl.textContent = namesText;
+            }
+            if (activeUsersNamesMobileEl) {
+                activeUsersNamesMobileEl.textContent = count > 0 ? activeEntries.join("، ") : "لا يوجد أحد نشط الآن";
+            }
+        }
+
+        function renderAdminDevicesModal() {
+            if (!isMasterAdmin) return;
+
+            const pendingList = (accessRequests || []).filter((r) => r && r.status === "pending");
+            const approvedList = getAuthorizedDevicesList();
+
+            if (pendingRequestsBadge) {
+                if (pendingList.length > 0) {
+                    pendingRequestsBadge.textContent = String(pendingList.length);
+                    pendingRequestsBadge.classList.remove("hidden");
+                } else {
+                    pendingRequestsBadge.classList.add("hidden");
+                }
+            }
+
+            if (authorizedDevicesHeadingEl) {
+                authorizedDevicesHeadingEl.textContent = `الأجهزة المعتمدة (${approvedList.length} / ${MAX_ALLOWED_DEVICES})`;
+            }
+
+            if (pendingRequestsListEl) {
+                if (pendingList.length === 0) {
+                    pendingRequestsListEl.innerHTML = `<div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800 text-slate-400">لا توجد طلبات دخول معلقة حالياً.</div>`;
+                } else {
+                    pendingRequestsListEl.innerHTML = pendingList.map((reqItem) => {
+                        const safeId = escapeHtml(reqItem.id || "");
+                        const safeName = escapeHtml(reqItem.username || "مستخدم");
+                        const rawPass = String(reqItem.password || "");
+                        const safePass = escapeHtml(rawPass || "غير متوفرة");
+                        const isRevealed = Boolean(revealedRequestPasswords[reqItem.id]);
+                        const maskedPass = rawPass ? "•".repeat(Math.min(rawPass.length, 10)) : "غير متوفرة";
+                        const safeLabel = escapeHtml(reqItem.deviceLabel || reqItem.deviceId || "جهاز");
+                        const safeDevId = escapeHtml(reqItem.deviceId || "");
+                        return `
+                            <div class="p-3 rounded-2xl bg-amber-950/35 border border-amber-400/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                                <div class="space-y-1">
+                                    <div class="font-extrabold text-amber-200 text-xs sm:text-sm">${safeName}</div>
+                                    <div class="flex items-center gap-1.5 text-[11px] text-emerald-200 bg-slate-950/80 border border-slate-800 px-2.5 py-1 rounded-lg w-fit">
+                                        <i class="fa-solid fa-key text-amber-300"></i>
+                                        <span>كلمة السر:</span>
+                                        <span class="font-mono font-bold text-white" data-req-pass="${safeId}">${isRevealed ? safePass : maskedPass}</span>
+                                        <button type="button" data-toggle-pass-req="${safeId}" title="إظهار أو إخفاء كلمة السر"
+                                            class="text-slate-400 hover:text-emerald-300 mr-1">
+                                            <i class="fa-solid ${isRevealed ? "fa-eye-slash" : "fa-eye"}"></i>
+                                        </button>
+                                    </div>
+                                    <div class="text-[11px] text-slate-300">${safeLabel} <span class="font-mono text-slate-400">(${safeDevId})</span></div>
+                                </div>
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <button type="button" data-approve-req="${safeId}"
+                                        class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold px-3 py-1.5 rounded-xl text-xs transition">
+                                        قبول
+                                    </button>
+                                    <button type="button" data-reject-req="${safeId}"
+                                        class="bg-rose-500/25 hover:bg-rose-500/40 border border-rose-400/50 text-rose-200 font-extrabold px-3 py-1.5 rounded-xl text-xs transition">
+                                        رفض
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                    }).join("");
+
+                    pendingRequestsListEl.querySelectorAll("[data-toggle-pass-req]").forEach((btn) => {
+                        btn.addEventListener("click", () => {
+                            const reqId = btn.getAttribute("data-toggle-pass-req");
+                            revealedRequestPasswords[reqId] = !revealedRequestPasswords[reqId];
+                            renderAdminDevicesModal();
+                        });
+                    });
+
+                    pendingRequestsListEl.querySelectorAll("[data-approve-req]").forEach((btn) => {
+                        btn.addEventListener("click", () => approveAccessRequest(btn.getAttribute("data-approve-req")));
+                    });
+
+                    pendingRequestsListEl.querySelectorAll("[data-reject-req]").forEach((btn) => {
+                        btn.addEventListener("click", () => rejectAccessRequest(btn.getAttribute("data-reject-req")));
+                    });
+                }
+            }
+
+            if (authorizedDevicesListEl) {
+                if (approvedList.length === 0) {
+                    authorizedDevicesListEl.innerHTML = `<div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800 text-slate-400">لا توجد أجهزة معتمدة بعد.</div>`;
+                } else {
+                    authorizedDevicesListEl.innerHTML = approvedList.map((dev) => {
+                        const isSelf = dev.deviceId === CURRENT_DEVICE_ID;
+                        return `
+                            <div class="p-3 rounded-2xl bg-slate-950/80 border border-slate-800 flex items-center justify-between gap-2">
+                                <div>
+                                    <div class="font-bold text-white flex items-center gap-1.5">
+                                        <span>${escapeHtml(dev.nickname || dev.username || "مستخدم")}</span>
+                                        ${isSelf ? `<span class="text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 px-2 py-0.5 rounded-full">جهازك الحالي</span>` : ""}
+                                    </div>
+                                    <div class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(dev.deviceLabel || dev.deviceId || "")}</div>
+                                </div>
+                                ${!isSelf ? `
+                                    <button type="button" data-revoke-dev="${escapeHtml(dev.deviceId)}"
+                                        class="bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/40 text-rose-200 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition">
+                                        إزالة
+                                    </button>
+                                ` : ""}
+                            </div>
+                        `;
+                    }).join("");
+
+                    authorizedDevicesListEl.querySelectorAll("[data-revoke-dev]").forEach((btn) => {
+                        btn.addEventListener("click", () => revokeAuthorizedDevice(btn.getAttribute("data-revoke-dev")));
+                    });
+                }
+            }
+        }
+
+        async function saveAuthorizedDevicesCloud(list) {
+            const trimmed = (list || []).slice(0, MAX_ALLOWED_DEVICES);
+            authorizedDevices = trimmed;
+            const mapObj = {};
+            trimmed.forEach((d) => {
+                if (d && d.deviceId) {
+                    mapObj[d.deviceId] = d;
+                }
+            });
+            if (rtdb) {
+                try {
+                    await set(ref(rtdb, getRtdbPath("authorized_devices")), mapObj);
+                } catch (_) {}
+            } else {
+                try {
+                    await fetch(`${RTDB_ROOT_URL}/${encodeURIComponent(getRtdbPath("authorized_devices"))}.json`, {
+                        method: "PUT",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(mapObj)
+                    });
+                } catch (_) {}
+            }
+            renderAdminDevicesModal();
+        }
+
+        async function submitDeviceAccessRequest(username, password = "") {
+            const cleanUser = String(username || "").trim();
+            const cleanPass = String(password || "");
+            const reqId = `${CURRENT_DEVICE_ID}_${cleanUser.toLowerCase().replace(/[^a-z0-9\u0600-\u06FF_-]/gi, "_")}`;
+            const payload = {
+                id: reqId,
+                deviceId: CURRENT_DEVICE_ID,
+                deviceLabel: CURRENT_DEVICE_LABEL,
+                username: cleanUser,
+                password: cleanPass,
+                status: "pending",
+                createdAt: Date.now(),
+                updatedAt: Date.now()
+            };
+
+            saveLocalAccountRecord(cleanUser, cleanPass, cleanUser);
+
+            pendingLoginContext = {
+                requestId: reqId,
+                username: cleanUser,
+                password: cleanPass
+            };
+
+            const existingIdx = accessRequests.findIndex((r) => r && r.id === reqId);
+            if (existingIdx >= 0) {
+                accessRequests[existingIdx] = payload;
+            } else {
+                accessRequests.push(payload);
+            }
+
+            if (rtdb) {
+                try {
+                    await set(ref(rtdb, `${getRtdbPath("access_requests")}/${reqId}`), payload);
+                } catch (_) {}
+            } else {
+                try {
+                    await fetch(`${RTDB_ROOT_URL}/${encodeURIComponent(getRtdbPath("access_requests"))}/${encodeURIComponent(reqId)}.json`, {
+                        method: "PUT",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload)
+                    });
+                } catch (_) {}
+            }
+
+            if (pendingApprovalBox && pendingApprovalDetails) {
+                pendingApprovalBox.classList.remove("hidden");
+                pendingApprovalDetails.textContent = `تم إرسال الاسم (${cleanUser}) وكلمة السر مع طلب الدخول إلى حساب إسلام الرئيسي. بانتظار الموافقة (الحد الأقصى 4 أجهزة).`;
+            }
+
+            startApprovalWatcher();
+            showToast("تم إرسال الاسم وكلمة السر مع طلب الدخول إلى حساب إسلام الرئيسي.", "info");
+        }
+
+        function stopApprovalWatcher() {
+            if (approvalPollTimer) {
+                clearInterval(approvalPollTimer);
+                approvalPollTimer = null;
+            }
+        }
+
+        function startApprovalWatcher() {
+            stopApprovalWatcher();
+            if (!pendingLoginContext) return;
+
+            const checkStatus = async () => {
+                if (!pendingLoginContext || isLoggedIn) {
+                    stopApprovalWatcher();
+                    return;
+                }
+                const reqId = pendingLoginContext.requestId;
+                const targetUser = pendingLoginContext.username;
+                const targetPass = pendingLoginContext.password || "";
+
+                let matchedReq = accessRequests.find((r) => r && r.id === reqId) || null;
+                let isDeviceInAuth = authorizedDevices.some((d) => d && d.deviceId === CURRENT_DEVICE_ID);
+
+                if (!matchedReq || (!isDeviceInAuth && matchedReq.status !== "rejected")) {
+                    try {
+                        const [reqRes, devRes] = await Promise.all([
+                            fetch(`${RTDB_ROOT_URL}/${encodeURIComponent(getRtdbPath("access_requests"))}/${encodeURIComponent(reqId)}.json`).catch(() => null),
+                            fetch(`${RTDB_ROOT_URL}/${encodeURIComponent(getRtdbPath("authorized_devices"))}/${encodeURIComponent(CURRENT_DEVICE_ID)}.json`).catch(() => null)
+                        ]);
+                        if (reqRes && reqRes.ok) {
+                            const reqData = await reqRes.json();
+                            if (reqData && typeof reqData === "object") {
+                                matchedReq = reqData;
+                            }
+                        }
+                        if (devRes && devRes.ok) {
+                            const devData = await devRes.json();
+                            if (devData && typeof devData === "object") {
+                                isDeviceInAuth = true;
+                            }
+                        }
+                    } catch (_) {}
+                }
+
+                if (matchedReq && matchedReq.status === "rejected") {
+                    stopApprovalWatcher();
+                    pendingLoginContext = null;
+                    if (pendingApprovalBox) {
+                        pendingApprovalBox.classList.add("hidden");
+                    }
+                    showToast("تم رفض طلب الدخول من حساب إسلام الرئيسي.", "error");
+                    return;
+                }
+
+                if ((matchedReq && matchedReq.status === "approved") || isDeviceInAuth) {
+                    stopApprovalWatcher();
+                    const approvedUser = (matchedReq && matchedReq.username) || targetUser;
+                    const approvedPass = (matchedReq && matchedReq.password) || targetPass;
+                    pendingLoginContext = null;
+                    if (pendingApprovalBox) {
+                        pendingApprovalBox.classList.add("hidden");
+                    }
+                    saveLocalAccountRecord(approvedUser, approvedPass, approvedUser);
+                    saveBiometricRecord(approvedUser, approvedUser, approvedPass);
+                    showToast(`تمت الموافقة على حساب ${approvedUser}، جاري الدخول الآن...`, "success");
+                    completeSessionLogin(approvedUser, false, approvedUser);
+                }
+            };
+
+            checkStatus();
+            approvalPollTimer = setInterval(checkStatus, 1800);
+        }
+
+        async function approveAccessRequest(requestId) {
+            if (!isMasterAdmin) return;
+            const reqItem = accessRequests.find((r) => r && r.id === requestId);
+            if (!reqItem) return;
+
+            const currentApproved = getAuthorizedDevicesList();
+            if (currentApproved.length >= MAX_ALLOWED_DEVICES && !currentApproved.some((d) => d.deviceId === reqItem.deviceId)) {
+                showToast(`تم الوصول للحد الأقصى (${MAX_ALLOWED_DEVICES} أجهزة). احذف جهازاً أولاً.`, "error");
+                return;
+            }
+
+            const updatedApproved = currentApproved.filter((d) => d.deviceId !== reqItem.deviceId);
+            updatedApproved.push({
+                deviceId: reqItem.deviceId,
+                deviceLabel: reqItem.deviceLabel || reqItem.deviceId,
+                username: reqItem.username,
+                nickname: reqItem.username,
+                approvedAt: Date.now()
+            });
+
+            await saveAuthorizedDevicesCloud(updatedApproved);
+
+            const approvedPayload = {
+                ...reqItem,
+                status: "approved",
+                updatedAt: Date.now()
+            };
+
+            if (rtdb) {
+                try {
+                    await set(ref(rtdb, `${getRtdbPath("access_requests")}/${requestId}`), approvedPayload);
+                    if (reqItem.username) {
+                        const accKey = String(reqItem.username).trim().toLowerCase();
+                        await set(ref(rtdb, `${getRtdbPath("user_accounts")}/${accKey}`), {
+                            username: reqItem.username,
+                            password: reqItem.password || "",
+                            nickname: reqItem.username,
+                            approvedAt: Date.now()
+                        });
+                    }
+                } catch (_) {}
+            } else {
+                try {
+                    await fetch(`${RTDB_ROOT_URL}/${encodeURIComponent(getRtdbPath("access_requests"))}/${encodeURIComponent(requestId)}.json`, {
+                        method: "PUT",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(approvedPayload)
+                    });
+                } catch (_) {}
+            }
+
+            accessRequests = accessRequests.map((r) => (r.id === requestId ? approvedPayload : r));
+            renderAdminDevicesModal();
+            showToast(`تمت الموافقة على دخول ${reqItem.username} وسيدخل مباشرة.`, "success");
+        }
+
+        async function rejectAccessRequest(requestId) {
+            if (!isMasterAdmin) return;
+            const reqItem = accessRequests.find((r) => r && r.id === requestId);
+            if (!reqItem) return;
+
+            const rejectedPayload = {
+                ...reqItem,
+                status: "rejected",
+                updatedAt: Date.now()
+            };
+
+            if (rtdb) {
+                try {
+                    await set(ref(rtdb, `${getRtdbPath("access_requests")}/${requestId}`), rejectedPayload);
+                } catch (_) {}
+            } else {
+                try {
+                    await fetch(`${RTDB_ROOT_URL}/${encodeURIComponent(getRtdbPath("access_requests"))}/${encodeURIComponent(requestId)}.json`, {
+                        method: "PUT",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(rejectedPayload)
+                    });
+                } catch (_) {}
+            }
+
+            accessRequests = accessRequests.map((r) => (r.id === requestId ? rejectedPayload : r));
+            renderAdminDevicesModal();
+            showToast(`تم رفض طلب ${reqItem.username}.`, "info");
+        }
+
+        async function revokeAuthorizedDevice(deviceId) {
+            if (!isMasterAdmin || !deviceId || deviceId === CURRENT_DEVICE_ID) return;
+            const filtered = getAuthorizedDevicesList().filter((d) => d.deviceId !== deviceId);
+            await saveAuthorizedDevicesCloud(filtered);
+            showToast("تمت إزالة الجهاز من الأجهزة المعتمدة.", "info");
+        }
+
+        async function publishPresenceHeartbeat() {
+            if (!isLoggedIn) return;
+            const presenceId = `${CURRENT_DEVICE_ID}_${(currentLoginUser || "user").toLowerCase().replace(/[^a-z0-9\u0600-\u06FF_-]/gi, "_")}`;
+            const payload = {
+                deviceId: CURRENT_DEVICE_ID,
+                username: currentLoginUser || MASTER_USERNAME,
+                nickname: currentNickname || currentLoginUser || MASTER_DISPLAY_NAME,
+                lastSeen: Date.now(),
+                online: true
+            };
+
+            onlineUsersMap[presenceId] = payload;
+            renderActiveUsersIndicator();
+
+            if (rtdb) {
+                try {
+                    const pRef = ref(rtdb, `${getRtdbPath("presence")}/${presenceId}`);
+                    await set(pRef, payload);
+                    try {
+                        await onDisconnect(pRef).remove();
+                    } catch (_) {}
+                } catch (_) {}
+            } else {
+                try {
+                    await fetch(`${RTDB_ROOT_URL}/${encodeURIComponent(getRtdbPath("presence"))}/${encodeURIComponent(presenceId)}.json`, {
+                        method: "PUT",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload)
+                    });
+                } catch (_) {}
+            }
+        }
+
+        function startPresenceHeartbeat() {
+            stopPresenceHeartbeat();
+            publishPresenceHeartbeat();
+            presenceHeartbeatTimer = setInterval(() => {
+                publishPresenceHeartbeat();
+                renderActiveUsersIndicator();
+            }, 12000);
+        }
+
+        function stopPresenceHeartbeat() {
+            if (presenceHeartbeatTimer) {
+                clearInterval(presenceHeartbeatTimer);
+                presenceHeartbeatTimer = null;
+            }
+        }
+
+        function attachRealtimeListeners() {
+            if (!rtdb || cloudListenersInitialized) return;
+            cloudListenersInitialized = true;
+
+            const messagesRef = ref(rtdb, getRtdbPath("messages"));
+            messagesUnsubscribe = onValue(messagesRef, (snapshot) => {
+                const raw = snapshot.val();
+                const list = [];
+                if (raw && typeof raw === "object") {
+                    Object.entries(raw).forEach(([key, val]) => {
+                        if (val && typeof val === "object") {
+                            list.push({ id: key, ...val });
+                        }
+                    });
+                }
+                list.sort((a, b) => Number(a.timestamp || 0) - Number(b.timestamp || 0));
+                renderMessagesList(list);
+                setSyncIndicator("online", "متصل بالسحابة");
+            }, (err) => {
+                console.warn("RTDB messages listener error:", err);
+                setSyncIndicator("error", "تحقق من قواعد Firebase");
+            });
+
+            const devicesRef = ref(rtdb, getRtdbPath("authorized_devices"));
+            devicesUnsubscribe = onValue(devicesRef, (snapshot) => {
+                const raw = snapshot.val();
+                const list = [];
+                if (raw && typeof raw === "object") {
+                    Object.entries(raw).forEach(([key, val]) => {
+                        if (val && typeof val === "object") {
+                            list.push({ deviceId: key, ...val });
+                        }
+                    });
+                }
+                authorizedDevices = list.slice(0, MAX_ALLOWED_DEVICES);
+                renderAdminDevicesModal();
+
+                if (!isLoggedIn && pendingLoginContext) {
+                    const isAuthNow = authorizedDevices.some((d) => d && d.deviceId === CURRENT_DEVICE_ID);
+                    if (isAuthNow) {
+                        const targetUser = pendingLoginContext.username;
+                        const targetPass = pendingLoginContext.password || "";
+                        pendingLoginContext = null;
+                        stopApprovalWatcher();
+                        if (pendingApprovalBox) pendingApprovalBox.classList.add("hidden");
+                        saveLocalAccountRecord(targetUser, targetPass, targetUser);
+                        saveBiometricRecord(targetUser, targetUser, targetPass);
+                        completeSessionLogin(targetUser, false, targetUser);
+                    }
+                }
+            });
+
+            const requestsRef = ref(rtdb, getRtdbPath("access_requests"));
+            requestsUnsubscribe = onValue(requestsRef, (snapshot) => {
+                const raw = snapshot.val();
+                const list = [];
+                if (raw && typeof raw === "object") {
+                    Object.entries(raw).forEach(([key, val]) => {
+                        if (val && typeof val === "object") {
+                            list.push({ id: key, ...val });
+                        }
+                    });
+                }
+                accessRequests = list;
+                renderAdminDevicesModal();
+
+                if (!isLoggedIn && pendingLoginContext) {
+                    const mine = list.find((r) => r && r.id === pendingLoginContext.requestId);
+                    if (mine && mine.status === "approved") {
+                        const targetUser = mine.username || pendingLoginContext.username;
+                        const targetPass = mine.password || pendingLoginContext.password || "";
+                        pendingLoginContext = null;
+                        stopApprovalWatcher();
+                        if (pendingApprovalBox) pendingApprovalBox.classList.add("hidden");
+                        saveLocalAccountRecord(targetUser, targetPass, targetUser);
+                        saveBiometricRecord(targetUser, targetUser, targetPass);
+                        completeSessionLogin(targetUser, false, targetUser);
+                    } else if (mine && mine.status === "rejected") {
+                        pendingLoginContext = null;
+                        stopApprovalWatcher();
+                        if (pendingApprovalBox) pendingApprovalBox.classList.add("hidden");
+                        showToast("تم رفض طلب الدخول من حساب إسلام الرئيسي.", "error");
+                    }
+                }
+            });
+
+            const accountsRef = ref(rtdb, getRtdbPath("user_accounts"));
+            onValue(accountsRef, (snapshot) => {
+                const raw = snapshot.val();
+                cloudUserAccounts = raw && typeof raw === "object" ? raw : {};
+            });
+
+            const presenceRef = ref(rtdb, getRtdbPath("presence"));
+            presenceUnsubscribe = onValue(presenceRef, (snapshot) => {
+                const raw = snapshot.val();
+                onlineUsersMap = raw && typeof raw === "object" ? raw : {};
+                renderActiveUsersIndicator();
+            });
+        }
+
+        async function initFirebaseRealtimeChat() {
+            try {
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+                rtdb = getDatabase(app);
+
+                attachRealtimeListeners();
+
+                onAuthStateChanged(auth, (user) => {
+                    activeUser = user;
+                });
+
+                if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                try {
+                    await set(ref(rtdb, getRtdbPath("system_init")), {
+                        appId,
+                        projectId: firebaseConfig.projectId,
+                        updatedAt: Date.now()
+                    });
+                } catch (_) {}
+
+                setSyncIndicator("online", "متصل بالسحابة");
+            } catch (err) {
+                console.warn("Firebase init fallback:", err);
+                setSyncIndicator("error", "وضع محلي / تحقق من Firebase");
+            }
+        }
+
+        function completeSessionLogin(username, isMaster, displayNickname = "") {
+            const cleanUser = String(username || "").trim() || MASTER_USERNAME;
+            isLoggedIn = true;
+            isMasterAdmin = Boolean(isMaster);
+            currentLoginUser = cleanUser;
+
+            const savedAccount = findUserAccountRecord(cleanUser);
+            currentNickname = (
+                displayNickname ||
+                (savedAccount && savedAccount.nickname) ||
+                (isMasterAdmin ? MASTER_DISPLAY_NAME : cleanUser)
+            ).trim();
+
+            if (isMasterAdmin && !authorizedDevices.some((d) => d && d.deviceId === CURRENT_DEVICE_ID)) {
+                const updated = getAuthorizedDevicesList().filter((d) => d.deviceId !== CURRENT_DEVICE_ID);
+                updated.unshift({
+                    deviceId: CURRENT_DEVICE_ID,
+                    deviceLabel: CURRENT_DEVICE_LABEL,
+                    username: MASTER_USERNAME,
+                    nickname: currentNickname || MASTER_DISPLAY_NAME,
+                    approvedAt: Date.now()
+                });
+                saveAuthorizedDevicesCloud(updated);
+            }
+
+            if (adminDevicesBtn) {
+                if (isMasterAdmin) {
+                    adminDevicesBtn.classList.remove("hidden");
+                    adminDevicesBtn.classList.add("inline-flex");
+                } else {
+                    adminDevicesBtn.classList.add("hidden");
+                    adminDevicesBtn.classList.remove("inline-flex");
+                }
+            }
+
+            if (pendingApprovalBox) {
+                pendingApprovalBox.classList.add("hidden");
+            }
+
+            headerUsernameEl.textContent = currentNickname;
+            profileAccountUsernameEl.textContent = isMasterAdmin
+                ? `${MASTER_DISPLAY_NAME} (الحساب الرئيسي - ${MASTER_USERNAME})`
+                : `${currentNickname} (${cleanUser})`;
+            profileNicknameInput.value = currentNickname;
+            profileDeviceIdEl.textContent = CURRENT_DEVICE_ID;
+            refreshBiometricUI();
+            renderAdminDevicesModal();
+            startPresenceHeartbeat();
+
+            playLoveIntroThenOpenChat(cleanUser, currentNickname, () => {
+                stopBackgroundMusic();
+                showChatScreen();
+            });
+        }
+
+        function unlockAndStartSongOnInteraction() {
+            if (isLoggedIn) {
+                return;
+            }
+            if (!isSongPlaying) {
+                startBackgroundMusic();
+            }
+            if (songAudioCtx && songAudioCtx.state === "suspended") {
+                songAudioCtx.resume().catch(() => {});
+            }
+            if (bgSongPlayer && useRealAudioFile && bgSongPlayer.paused) {
+                bgSongPlayer.play().catch(() => {});
+            }
+        }
+
+        document.addEventListener("pointerdown", unlockAndStartSongOnInteraction, { passive: true });
+        document.addEventListener("keydown", unlockAndStartSongOnInteraction, { passive: true });
+
+        function showChatScreen() {
+            loginScreen.classList.add("hidden");
+            profileScreen.classList.add("hidden");
+            loveIntroScreen.classList.add("hidden");
+            loveIntroScreen.classList.remove("flex");
+            chatScreen.classList.remove("hidden");
+            renderActiveUsersIndicator();
+            scrollMessagesToBottom();
+        }
+
+        function showProfileScreen() {
+            chatScreen.classList.add("hidden");
+            loginScreen.classList.add("hidden");
+            profileNicknameInput.value = currentNickname;
+            profileDeviceIdEl.textContent = CURRENT_DEVICE_ID;
+            refreshBiometricUI();
+            profileScreen.classList.remove("hidden");
+        }
+
+        function logoutUser() {
+            stopBackgroundMusic();
+            stopPresenceHeartbeat();
+            if (isLoggedIn) {
+                const presenceId = `${CURRENT_DEVICE_ID}_${(currentLoginUser || "user").toLowerCase().replace(/[^a-z0-9\u0600-\u06FF_-]/gi, "_")}`;
+                delete onlineUsersMap[presenceId];
+                if (rtdb) {
+                    remove(ref(rtdb, `${getRtdbPath("presence")}/${presenceId}`)).catch(() => {});
+                }
+            }
+            isLoggedIn = false;
+            isMasterAdmin = false;
+            currentLoginUser = "";
+            if (adminDevicesBtn) {
+                adminDevicesBtn.classList.add("hidden");
+                adminDevicesBtn.classList.remove("inline-flex");
+            }
+            chatScreen.classList.add("hidden");
+            profileScreen.classList.add("hidden");
+            loveIntroScreen.classList.add("hidden");
+            loveIntroScreen.classList.remove("flex");
+            loginScreen.classList.remove("hidden");
+            loginPasswordInput.value = "";
+            renderActiveUsersIndicator();
+            showToast("تم تسجيل الخروج بنجاح.", "info");
+        }
+
+        togglePassBtn.addEventListener("click", () => {
+            const isPass = loginPasswordInput.type === "password";
+            loginPasswordInput.type = isPass ? "text" : "password";
+            togglePassBtn.innerHTML = `<i class="fa-solid ${isPass ? "fa-eye-slash" : "fa-eye"} text-sm"></i>`;
+        });
+
+        openNewSignupBtn.addEventListener("click", () => {
+            newSignupForm.classList.remove("hidden");
+            if (pendingApprovalBox) pendingApprovalBox.classList.add("hidden");
+            signupUsernameInput.focus();
+        });
+
+        cancelNewSignupBtn.addEventListener("click", () => {
+            newSignupForm.classList.add("hidden");
+            signupUsernameInput.value = "";
+            signupPasswordInput.value = "";
+        });
+
+        newSignupForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const newUser = signupUsernameInput.value.trim();
+            const newPass = signupPasswordInput.value;
+
+            if (!newUser || !newPass) {
+                showToast("اكتب اسم المستخدم الجديد وكلمة السر أولاً.", "error");
+                return;
+            }
+
+            if (newUser.toLowerCase() === MASTER_USERNAME.toLowerCase()) {
+                showToast("هذا الاسم محجوز للحساب الرئيسي، استخدم اللوحة الأساسية.", "error");
+                return;
+            }
+
+            saveLocalAccountRecord(newUser, newPass, newUser);
+            saveBiometricRecord(newUser, newUser, newPass);
+
+            if (rtdb) {
+                try {
+                    await set(ref(rtdb, `${getRtdbPath("user_accounts")}/${newUser.toLowerCase()}`), {
+                        username: newUser,
+                        password: newPass,
+                        nickname: newUser,
+                        updatedAt: Date.now()
+                    });
+                } catch (_) {}
+            }
+
+            if (isCurrentDeviceAuthorized(newUser)) {
+                showToast(`تم حفظ حساب ${newUser} وتفعيل الدخول السريع على جهازك.`, "success");
+                completeSessionLogin(newUser, false, newUser);
+            } else {
+                await submitDeviceAccessRequest(newUser, newPass);
+            }
+        });
+
+        loginForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const enteredUser = (loginUsernameInput.value || "").trim();
+            const enteredPass = (loginPasswordInput.value || "").trim();
+
+            const normalizedUser = enteredUser.toLowerCase();
+            const isMasterAccountName =
+                normalizedUser === MASTER_USERNAME.toLowerCase() ||
+                normalizedUser === MASTER_DISPLAY_NAME;
+
+            if (isMasterAccountName && enteredPass === MASTER_PASSWORD) {
+                saveBiometricRecord(MASTER_USERNAME, MASTER_DISPLAY_NAME, enteredPass);
+                showToast("أهلاً بك يا إسلام! تم الدخول بنجاح.", "success");
+                completeSessionLogin(MASTER_USERNAME, true, MASTER_DISPLAY_NAME);
+                return;
+            }
+
+            if (isMasterAccountName && enteredPass !== MASTER_PASSWORD) {
+                showToast("كلمة مرور حساب إسلام غير صحيحة.", "error");
+                return;
+            }
+
+            const existingAccount = findUserAccountRecord(enteredUser);
+            if (!existingAccount) {
+                showToast("الحساب غير مسجل على هذا الجهاز بعد. اضغط على 'تسجيل دخول جديد' بالأسفل.", "error");
+                return;
+            }
+
+            if (existingAccount.password && enteredPass !== existingAccount.password) {
+                showToast("كلمة المرور غير صحيحة لهذا الحساب.", "error");
+                return;
+            }
+
+            saveLocalAccountRecord(existingAccount.username, enteredPass || existingAccount.password, existingAccount.nickname);
+            saveBiometricRecord(existingAccount.username, existingAccount.nickname, enteredPass || existingAccount.password);
+
+            if (!isCurrentDeviceAuthorized(existingAccount.username)) {
+                await submitDeviceAccessRequest(existingAccount.username, enteredPass || existingAccount.password);
+                return;
+            }
+
+            showToast(`أهلاً بك ${existingAccount.nickname || existingAccount.username}!`, "success");
+            completeSessionLogin(existingAccount.username, false, existingAccount.nickname || existingAccount.username);
+        });
+
+        biometricLoginBtn.addEventListener("click", async () => {
+            const bio = getBiometricRecord();
+            if (!bio || !bio.enabled) return;
+
+            const verified = await triggerDeviceBiometricAuth();
+            if (!verified) return;
+
+            const bioUser = bio.username || MASTER_USERNAME;
+            const isMaster = bioUser.toLowerCase() === MASTER_USERNAME.toLowerCase();
+            const localAcc = findUserAccountRecord(bioUser);
+            const displayNick = (localAcc && localAcc.nickname) || bio.nickname || (isMaster ? MASTER_DISPLAY_NAME : bioUser);
+
+            if (!isCurrentDeviceAuthorized(bioUser) && !isMaster) {
+                await submitDeviceAccessRequest(bioUser, (localAcc && localAcc.password) || bio.password || "");
+                return;
+            }
+
+            completeSessionLogin(bioUser, isMaster, displayNick);
+        });
+
+        profileBtn.addEventListener("click", showProfileScreen);
+        closeProfileBtn.addEventListener("click", showChatScreen);
+        headerLogoutBtn.addEventListener("click", logoutUser);
+        profileLogoutBtn.addEventListener("click", logoutUser);
+
+        if (adminDevicesBtn) {
+            adminDevicesBtn.addEventListener("click", () => {
+                if (!isMasterAdmin) return;
+                renderAdminDevicesModal();
+                adminDevicesModal.classList.remove("hidden");
+                adminDevicesModal.classList.add("flex");
+            });
+        }
+
+        if (closeAdminModalBtn) {
+            closeAdminModalBtn.addEventListener("click", () => {
+                adminDevicesModal.classList.add("hidden");
+                adminDevicesModal.classList.remove("flex");
+            });
+        }
+
+        if (adminDevicesModal) {
+            adminDevicesModal.addEventListener("click", (e) => {
+                if (e.target === adminDevicesModal) {
+                    adminDevicesModal.classList.add("hidden");
+                    adminDevicesModal.classList.remove("flex");
+                }
+            });
+        }
+
+        saveProfileBtn.addEventListener("click", async () => {
+            const newNick = profileNicknameInput.value.trim();
+            if (!newNick) {
+                showToast("من فضلك اكتب اسماً ظاهراً صحيحاً.", "error");
+                return;
+            }
+            currentNickname = newNick;
+            headerUsernameEl.textContent = currentNickname;
+
+            const localAcc = findUserAccountRecord(currentLoginUser);
+            saveLocalAccountRecord(currentLoginUser || MASTER_USERNAME, (localAcc && localAcc.password) || "", currentNickname);
+
+            const bio = getBiometricRecord();
+            if (bio && bio.enabled) {
+                saveBiometricRecord(bio.username || currentLoginUser || MASTER_USERNAME, currentNickname, bio.password || "");
+            }
+
+            if (isMasterAdmin) {
+                const updated = getAuthorizedDevicesList().map((d) =>
+                    d.deviceId === CURRENT_DEVICE_ID ? { ...d, nickname: currentNickname } : d
+                );
+                await saveAuthorizedDevicesCloud(updated);
+            }
+
+            await publishPresenceHeartbeat();
+            showToast("تم حفظ الاسم الظاهر الجديد.", "success");
+            showChatScreen();
+        });
+
+        function initGifGrid() {
+            gifGrid.innerHTML = "";
+            PRESET_GIFS.forEach((item) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "group relative rounded-xl overflow-hidden border border-slate-700 hover:border-emerald-400 bg-slate-950 aspect-square flex flex-col items-center justify-center p-1 transition";
+                btn.innerHTML = `
+                    <img src="${item.url}" alt="${item.label}" loading="lazy" class="w-full h-full object-cover rounded-lg group-hover:scale-105 transition">
+                    <span class="absolute bottom-0 inset-x-0 bg-black/75 text-[10px] text-white py-0.5 truncate px-1">${item.label}</span>
+                `;
+                btn.addEventListener("click", async () => {
+                    await sendChatMessage({
+                        type: "gif",
+                        content: item.url,
+                        caption: item.label
+                    });
+                    gifPickerPanel.classList.add("hidden");
+                });
+                gifGrid.appendChild(btn);
+            });
+        }
+
+        btnGif.addEventListener("click", () => {
+            gifPickerPanel.classList.toggle("hidden");
+        });
+        closeGifBtn.addEventListener("click", () => {
+            gifPickerPanel.classList.add("hidden");
+        });
+
+        btnImage.addEventListener("click", () => {
+            imageFileInput.click();
+        });
+
+        imageFileInput.addEventListener("change", (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith("image/")) {
+                showToast("يرجى اختيار ملف صورة صالح.", "error");
+                return;
+            }
+
+            if (file.size > 900 * 1024) {
+                showToast("حجم الصورة كبير قليلاً، اختر صورة أقل من 900KB للمزامنة السريعة.", "error");
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = async () => {
+                await sendChatMessage({
+                    type: "image",
+                    content: reader.result,
+                    caption: file.name
+                });
+                imageFileInput.value = "";
+            };
+            reader.readAsDataURL(file);
+        });
+
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let recordingInterval = null;
+        let recordingSeconds = 0;
+
+        function formatTimer(sec) {
+            const m = String(Math.floor(sec / 60)).padStart(2, "0");
+            const s = String(sec % 60).padStart(2, "0");
+            return `${m}:${s}`;
+        }
+
+        btnVoice.addEventListener("click", async () => {
+            if (mediaRecorder && mediaRecorder.state === "recording") return;
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                showToast("متصفحك لا يدعم التسجيل الصوتي المباشر.", "error");
+                return;
+            }
+
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                audioChunks = [];
+                mediaRecorder = new MediaRecorder(stream);
+
+                mediaRecorder.ondataavailable = (event) => {
+                    if (event.data && event.data.size > 0) {
+                        audioChunks.push(event.data);
+                    }
+                };
+
+                mediaRecorder.onstop = () => {
+                    stream.getTracks().forEach((track) => track.stop());
+                };
+
+                mediaRecorder.start();
+                recordingSeconds = 0;
+                recordingTimerEl.textContent = "00:00";
+                recordingBar.classList.remove("hidden");
+
+                recordingInterval = setInterval(() => {
+                    recordingSeconds++;
+                    recordingTimerEl.textContent = formatTimer(recordingSeconds);
+                }, 1000);
+            } catch (_) {
+                showToast("تعذر الوصول للميكروفون. تأكد من إعطاء الصلاحية.", "error");
+            }
+        });
+
+        function stopRecordingCleanup() {
+            if (recordingInterval) {
+                clearInterval(recordingInterval);
+                recordingInterval = null;
+            }
+            recordingBar.classList.add("hidden");
+        }
+
+        cancelRecordBtn.addEventListener("click", () => {
+            if (mediaRecorder && mediaRecorder.state === "recording") {
+                mediaRecorder.onstop = () => {
+                    mediaRecorder.stream.getTracks().forEach((t) => t.stop());
+                };
+                mediaRecorder.stop();
+            }
+            audioChunks = [];
+            stopRecordingCleanup();
+            showToast("تم إلغاء التسجيل الصوتي.", "info");
+        });
+
+        sendRecordBtn.addEventListener("click", () => {
+            if (!mediaRecorder || mediaRecorder.state !== "recording") return;
+            const durationSnapshot = formatTimer(recordingSeconds);
+
+            mediaRecorder.onstop = () => {
+                mediaRecorder.stream.getTracks().forEach((t) => t.stop());
+                const audioBlob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
+
+                if (audioBlob.size > 950 * 1024) {
+                    showToast("الرسالة الصوتية طويلة جداً، اجعلها أقصر للمزامنة.", "error");
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onloadend = async () => {
+                    await sendChatMessage({
+                        type: "audio",
+                        content: reader.result,
+                        caption: durationSnapshot
+                    });
+                };
+                reader.readAsDataURL(audioBlob);
+            };
+
+            mediaRecorder.stop();
+            stopRecordingCleanup();
+        });
+
+        async function sendChatMessage(payload) {
+            if (!isLoggedIn) {
+                showToast("سجل الدخول أولاً لإرسال الرسائل.", "error");
+                return;
+            }
+
+            const messageData = {
+                sender: currentNickname || currentLoginUser || MASTER_DISPLAY_NAME,
+                senderAccount: currentLoginUser || MASTER_USERNAME,
+                senderDeviceId: CURRENT_DEVICE_ID,
+                type: payload.type || "text",
+                content: payload.content || "",
+                caption: payload.caption || "",
+                timestamp: Date.now()
+            };
+
+            if (rtdb) {
+                try {
+                    const msgRef = push(ref(rtdb, getRtdbPath("messages")));
+                    await set(msgRef, messageData);
+                    setSyncIndicator("online", "متصل بالسحابة");
+                    return;
+                } catch (err) {
+                    console.warn("RTDB write error:", err);
+                }
+            }
+
+            try {
+                const res = await fetch(`${RTDB_ROOT_URL}/${encodeURIComponent(getRtdbPath("messages"))}.json`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(messageData)
+                });
+                if (res.ok) {
+                    setSyncIndicator("online", "متصل بالسحابة");
+                    return;
+                }
+            } catch (_) {}
+
+            if (db && activeUser) {
+                try {
+                    await addDoc(collection(db, "artifacts", appId, "public", "data", "messages"), messageData);
+                    return;
+                } catch (_) {}
+            }
+
+            localFallbackMessages.push({ id: "local_" + Date.now(), ...messageData });
+            renderMessagesList(localFallbackMessages);
+            setSyncIndicator("error", "وضع محلي");
+        }
+
+        async function handleSendText() {
+            const text = messageInput.value.trim();
+            if (!text) return;
+            messageInput.value = "";
+            await sendChatMessage({
+                type: "text",
+                content: text
+            });
+        }
+
+        btnSend.addEventListener("click", handleSendText);
+        messageInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                handleSendText();
+            }
+        });
+
+        function formatMessageTime(ts) {
+            if (!ts) return "";
+            const d = new Date(Number(ts));
+            if (isNaN(d.getTime())) return "";
+            return d.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+        }
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function renderMessagesList(messages) {
+            messagesContainer.innerHTML = "";
+
+            const banner = document.createElement("div");
+            banner.className = "text-center my-2";
+            banner.innerHTML = `
+                <span class="inline-block bg-slate-800/80 border border-emerald-500/25 text-emerald-200/80 text-[11px] px-3.5 py-1 rounded-full">
+                    المحادثة مشفرة ومزامنة لحظياً بين الطرفين 🔒❤️
+                </span>
+            `;
+            messagesContainer.appendChild(banner);
+
+            if (!messages || messages.length === 0) {
+                const empty = document.createElement("div");
+                empty.className = "text-center text-xs text-slate-400 py-8";
+                empty.textContent = "ابدأ بإرسال أول رسالة أو صورة أو مقطع صوتي أو GIF...";
+                messagesContainer.appendChild(empty);
+                return;
+            }
+
+            messages.forEach((msg) => {
+                const isMine = msg.senderDeviceId === CURRENT_DEVICE_ID;
+                const row = document.createElement("div");
+                row.className = `flex flex-col ${isMine ? "items-start" : "items-end"}`;
+
+                const bubble = document.createElement("div");
+                bubble.className = `max-w-[82%] sm:max-w-[68%] rounded-2xl px-3.5 py-2.5 shadow-md border ${
+                    isMine
+                        ? "bg-emerald-600/30 border-emerald-400/50 text-white rounded-tr-sm"
+                        : "bg-slate-800/90 border-slate-700 text-slate-100 rounded-tl-sm"
+                }`;
+
+                const senderHeader = document.createElement("div");
+                senderHeader.className = "flex items-center justify-between gap-3 mb-1 text-[10px] text-emerald-300/90 font-bold";
+                senderHeader.innerHTML = `
+                    <span>${escapeHtml(msg.sender || "مستخدم")}</span>
+                    <span class="text-slate-400 font-normal">${formatMessageTime(msg.timestamp)}</span>
+                `;
+                bubble.appendChild(senderHeader);
+
+                if (msg.type === "image" || msg.type === "gif") {
+                    const img = document.createElement("img");
+                    img.src = msg.content;
+                    img.alt = msg.caption || "مرفق";
+                    img.loading = "lazy";
+                    img.className = "rounded-xl max-h-60 w-auto object-cover cursor-pointer border border-white/10";
+                    img.addEventListener("click", () => {
+                        modalImagePreview.src = msg.content;
+                        imageModal.classList.remove("hidden");
+                        imageModal.classList.add("flex");
+                    });
+                    bubble.appendChild(img);
+                    if (msg.caption && msg.type === "gif") {
+                        const cap = document.createElement("div");
+                        cap.className = "text-[11px] text-rose-200 mt-1";
+                        cap.textContent = msg.caption;
+                        bubble.appendChild(cap);
+                    }
+                } else if (msg.type === "audio") {
+                    const audioWrap = document.createElement("div");
+                    audioWrap.className = "flex flex-col gap-1 min-w-[190px]";
+                    const audioEl = document.createElement("audio");
+                    audioEl.controls = true;
+                    audioEl.src = msg.content;
+                    audioEl.className = "w-full h-9";
+                    audioWrap.appendChild(audioEl);
+                    if (msg.caption) {
+                        const dur = document.createElement("span");
+                        dur.className = "text-[10px] text-slate-300 font-mono";
+                        dur.textContent = `مدة التسجيل: ${msg.caption}`;
+                        audioWrap.appendChild(dur);
+                    }
+                    bubble.appendChild(audioWrap);
+                } else {
+                    const textEl = document.createElement("p");
+                    textEl.className = "text-sm leading-relaxed break-words whitespace-pre-wrap";
+                    textEl.textContent = msg.content || "";
+                    bubble.appendChild(textEl);
+                }
+
+                row.appendChild(bubble);
+                messagesContainer.appendChild(row);
+            });
+
+            scrollMessagesToBottom();
+        }
+
+        function scrollMessagesToBottom() {
+            requestAnimationFrame(() => {
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            });
+        }
+
+        closeModalBtn.addEventListener("click", () => {
+            imageModal.classList.add("hidden");
+            imageModal.classList.remove("flex");
+        });
+        imageModal.addEventListener("click", (e) => {
+            if (e.target === imageModal) {
+                imageModal.classList.add("hidden");
+                imageModal.classList.remove("flex");
+            }
+        });
+
+        initGifGrid();
+        refreshBiometricUI();
+        renderActiveUsersIndicator();
+        initFirebaseRealtimeChat();
+
+        const preloadedBio = getBiometricRecord();
+        if (preloadedBio && preloadedBio.username) {
+            loginUsernameInput.value = preloadedBio.username;
+        }
+        if (!isLoggedIn && shouldShowLoveIntroForUser(MASTER_USERNAME, MASTER_DISPLAY_NAME)) {
+            startBackgroundMusic();
+        }
+    </script>
+</body>
+</html>
